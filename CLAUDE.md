@@ -23,6 +23,26 @@ Contexto del proyecto para Claude Code. Este repositorio contiene **solo el fron
 - **Ignorar** la selección de chats anteriores, las cuentas de usuario, etc.
 - Hacerlo como un **widget reutilizable que se pueda integrar en cualquier página**: una "ventanilla" de chat flotante, como la que tienen la mayoría de webs.
 
+## Diseño de referencia (prototipo de Figma Make de Diego)
+
+El código exportado de Figma Make está en `referencia-figma/`. Es un proyecto React 19 + Vite + Tailwind CSS v4 + TypeScript. El chat está en `referencia-figma/src/App.tsx` y los estilos, en `referencia-figma/src/index.css`.
+
+Esa carpeta es **solo referencia** de diseño, componentes y textos. No se modifica ni forma parte del build del widget.
+
+Solo se implementa la columna derecha, la del chat, convertida en ventanilla flotante. La barra lateral se ignora: nueva conversación, historial, buscar, configuración y cuenta de usuario.
+
+- **Identidad:** el banco se llama ABI y la asistente, **Kiara**. Tiene un avatar de robot con un punto verde de "en línea".
+- **Estilo:** paleta en tonos azules suaves, fondo blanco o azul muy claro, esquinas redondeadas y sombras suaves.
+- **Cabecera:** avatar, "Kiara" y debajo "Asistente virtual". A la derecha, un indicador "Conexión segura" con un check.
+- **Mensajes:**
+  - Separador de día ("Hoy").
+  - Mensajes de Kiara a la izquierda, en tarjeta blanca con borde suave y el avatar al lado.
+  - Mensajes del usuario a la derecha, en burbuja azul clara.
+  - Cada mensaje lleva la hora (por ejemplo, 10:24).
+- **Sugerencias:** debajo del último mensaje, el texto "También puedes preguntarme:" y botones tipo chip con preguntas rápidas.
+- **Entrada:** campo "Escribe tu mensaje…" con un icono de adjuntar y un botón de enviar azul. Debajo, en pequeño: "Kiara puede cometer errores. Verifica la información importante."
+- **Ojo con el contenido de ejemplo del prototipo:** los mensajes sobre gastos y suscripciones no encajan en el alcance de ABI, que no consulta datos reales de cuentas. Para el widget, usar ejemplos dentro del alcance: preguntas frecuentes, incidencias y derivación a un operador. Ver si el icono de adjuntar tiene sentido o se quita.
+
 ## Requisitos que afectan al frontend
 
 Extraídos del acta de constitución:

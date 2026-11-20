@@ -1,0 +1,10 @@
+{
+  "description": "Un asistente bancario de IA ofrece a los clientes orientación financiera y ayuda con sus consultas mediante una interfaz clara y sencilla.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}

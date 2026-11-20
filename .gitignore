@@ -1,0 +1,12 @@
+# Restos de Windows al copiar archivos a WSL
+*:Zone.Identifier
+
+# Dependencias y builds
+node_modules/
+dist/
+coverage/
+.vite/
+
+# Logs y entorno local
+*.log
+.env*
