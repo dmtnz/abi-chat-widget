@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ABI · Demo del widget de chat</title>
+    <link rel="icon" href="data:," />
+    <style>
+      /* Página de ejemplo: simula la web de un banco (ficticio) que integra el widget. */
+      body {
+        margin: 0;
+        background: #f4f6f8;
+        color: #222;
+        font-family: Georgia, serif;
+        line-height: 1.6;
+      }
+      header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        background: #0f2747;
+        color: #fff;
+        padding: 16px 32px;
+      }
+      header strong {
+        font-size: 22px;
+      }
+      main {
+        max-width: 860px;
+        margin: 0 auto;
+        padding: 40px 24px 120px;
+      }
+      .cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 16px;
+      }
+      .card {
+        background: #fff;
+        border: 1px solid #dde3ea;
+        border-radius: 8px;
+        padding: 16px 20px;
+      }
+      .test-box {
+        margin-top: 32px;
+        background: #fff8e1;
+        border: 1px solid #f0d48a;
+        border-radius: 8px;
+        padding: 16px 20px;
+      }
+
+      /*
+       * CSS hostil, a propósito. Se activa con el botón de la página y
+       * comprueba que los estilos de la página no se cuelan en el widget.
+       */
+      html.hostil {
+        font-size: 10px; /* trampa para quien use rem */
+      }
+      html.hostil * {
+        color: #b00020 !important;
+        font-family: "Courier New", monospace !important;
+        letter-spacing: 0.12em !important;
+        line-height: 2.4 !important;
+        text-transform: uppercase !important;
+        word-spacing: 0.4em !important;
+      }
+      html.hostil button,
+      html.hostil input {
+        background: hotpink !important;
+        border: 3px dashed #000 !important;
+        border-radius: 0 !important;
+        padding: 18px !important;
+      }
+      html.hostil p,
+      html.hostil div,
+      html.hostil section,
+      html.hostil header {
+        margin: 2em !important;
+        box-sizing: content-box !important;
+      }
+      html.hostil svg {
+        width: 120px !important;
+        height: 120px !important;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <strong>ABI</strong>
+      <span>Banca para personas · Banco ficticio</span>
+    </header>
+
+    <main>
+      <h1>Tu banco, sin esperas</h1>
+      <p>
+        Esta es una página de ejemplo para probar el widget de chat. Kiara aparece en la esquina inferior
+        derecha. Sin el atributo <code>api-url</code>, el widget usa el backend simulado.
+      </p>
+
+      <div class="cards">
+        <div class="card">
+          <h2>Preguntas frecuentes</h2>
+          <p>Prueba: «¿Cuál es el horario de atención?» o «¿Cobráis comisiones?»</p>
+        </div>
+        <div class="card">
+          <h2>Incidencias</h2>
+          <p>Prueba: «He perdido mi tarjeta» o «Tengo un problema con un cargo».</p>
+        </div>
+        <div class="card">
+          <h2>Derivación</h2>
+          <p>Prueba: «Quiero hablar con una persona».</p>
+        </div>
+      </div>
+
+      <div class="test-box">
+        <h2>Pruebas</h2>
+        <p>
+          Errores simulados: escribe <code>#cuota</code>, <code>#red</code> o <code>#servidor</code>.
+        </p>
+        <p>
+          <button type="button" id="toggle-hostile">Activar CSS hostil</button>
+          <button type="button" id="reset-chat">Borrar la conversación guardada</button>
+        </p>
+      </div>
+    </main>
+
+    <abi-chat></abi-chat>
+
+    <script type="module" src="/src/main.ts"></script>
+    <script>
+      document.getElementById("toggle-hostile").addEventListener("click", (event) => {
+        const on = document.documentElement.classList.toggle("hostil");
+        event.currentTarget.textContent = on ? "Desactivar CSS hostil" : "Activar CSS hostil";
+      });
+      document.getElementById("reset-chat").addEventListener("click", () => {
+        Object.keys(sessionStorage)
+          .filter((key) => key.startsWith("abi-chat:"))
+          .forEach((key) => sessionStorage.removeItem(key));
+        location.reload();
+      });
+    </script>
+  </body>
+</html>

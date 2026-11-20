@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ABI · Integración con una etiqueta script</title>
+    <link rel="icon" href="data:," />
+  </head>
+  <body>
+    <h1>Una página cualquiera</h1>
+    <p>
+      Esta página carga el widget compilado con una sola etiqueta <code>&lt;script&gt;</code>, sin añadir
+      <code>&lt;abi-chat&gt;</code>: el script crea el elemento solo.
+    </p>
+    <p>Antes, compila el widget con <code>npm run build</code>.</p>
+
+    <!-- Sin data-api-url usa el backend simulado. Con la API real: data-api-url="https://…" -->
+    <script src="../dist/abi-chat.js" data-position="bottom-left" defer></script>
+  </body>
+</html>
