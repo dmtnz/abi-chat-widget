@@ -1,0 +1,68 @@
+# ABI · Widget de chat (frontend)
+
+Contexto del proyecto para Claude Code. Este repositorio contiene **solo el frontend**: un widget de chat reutilizable para el Asistente Bancario Inteligente (ABI).
+
+## El proyecto
+
+- **Asignatura:** Sistemas Inteligentes (ULL), curso 2026-2027. Grupo 3.
+- **Qué es ABI:** un agente de texto que automatiza la atención al cliente de un banco **ficticio**. Responde preguntas frecuentes, registra incidencias y deriva al usuario a un operador humano cuando no puede resolver la consulta.
+- **Arquitectura:** sistema multiagente con Google ADK. Un agente orquestador clasifica la intención y delega en tres subagentes: FAQ, incidencias y derivación. Todos usan Gemini (Flash-Lite, plan gratuito).
+- **Entrega final:** 13/01/2027 (confirmada).
+
+## Equipo y reparto
+
+| Miembro | Rol | Dónde trabaja |
+| --- | --- | --- |
+| Kyrylo Chvanov | Coordinador y backend | Repo `github.com/Kyrylo-Chvanov/kiara`, directorio `api/` (la API aún no está implementada) |
+| Diego García Hernández | Subagentes y prompt engineering | Repo `kiara`, directorio `agents/` (con tests) |
+| Daniel Martínez Sopo | Interfaz, datos y pruebas | **Este repo** (separado para no mezclar npm con Python) |
+
+## La tarea actual (encargo de Kyrylo, 20/11/2026)
+
+- Implementar **solo la parte del chat** del prototipo de Figma que hizo Diego.
+- **Ignorar** la selección de chats anteriores, las cuentas de usuario, etc.
+- Hacerlo como un **widget reutilizable que se pueda integrar en cualquier página**: una "ventanilla" de chat flotante, como la que tienen la mayoría de webs.
+
+## Requisitos que afectan al frontend
+
+Extraídos del acta de constitución:
+
+- **RF-06:** el usuario interactúa con el agente desde una página web de chat.
+- **RNF-02:** respuestas en **streaming** (el texto aparece mientras se genera), para minimizar la espera percibida.
+- **RF-03:** al crear una incidencia, el agente devuelve un número (formato de ejemplo `INC-000123`). La interfaz debe mostrarlo con claridad.
+- **RF-04:** la conversación puede derivarse a un operador humano. La interfaz debería indicar ese estado.
+- **RNF-01:** el plan gratuito de Gemini tiene límites. La interfaz debe mostrar un mensaje claro si la API devuelve un error de cuota y no quedarse bloqueada.
+- **RNF-07:** solo datos ficticios.
+- **RNF-08:** interfaz en español.
+- El contexto de la conversación (RF-05) lo gestiona el backend; el widget solo envía el identificador de sesión.
+
+## Cronograma de lo que me toca (Daniel)
+
+| Tarea | Fechas |
+| --- | --- |
+| 3.3 Interfaz web de chat con streaming | 16/11 – 25/11 |
+| 4.1 Base de datos ficticia y capa de acceso | 23/11 – 27/11 |
+| 4.3 Consulta del estado de una incidencia (deseable) | 07/12 – 09/12 |
+| 5.3 Panel de operador simulado | 10/12 – 15/12 |
+| 6.1 Conjunto de pruebas (objetivos O1 a O7) | 23/11 – 11/12 |
+| 6.2 Script de evaluación automática | 09/12 – 16/12 |
+
+Hito H2 (FAQ funcionando desde la interfaz): 27/11/2026.
+
+## Pendiente de decidir con el equipo
+
+- **Contrato de la API.** Kyrylo aún no ha implementado `api/`. Hasta entonces, el widget debe hablar con el backend a través de una capa adaptadora con una **implementación simulada (mock) que haga streaming**, para poder cambiarla por la real sin tocar la interfaz. Hay que acordar con Kyrylo el endpoint, el formato de los mensajes y el mecanismo de streaming (SSE, WebSocket o fetch con `ReadableStream`).
+- **Cómo se integra el widget en otra página.** Propuesta inicial, aún sin decidir: un único script que se incluye con una etiqueta `<script>` y se configura con atributos (por ejemplo, la URL de la API). Se podría usar un Web Component con Shadow DOM para que los estilos de la página anfitriona no interfieran.
+- **Herramientas de build.** El acta solo dice "HTML, CSS y JavaScript".
+
+## Decisiones ya tomadas en el proyecto
+
+- Solo Google ADK; se descartó LiveKit (está orientado a voz y vídeo).
+- Sin RAG en el prototipo: la FAQ cabe en las instrucciones del agente.
+- Gemini Flash-Lite, porque los modelos más nuevos están muy demandados en el plan gratuito.
+
+## Forma de trabajo
+
+- Una rama por funcionalidad. Fusión a la rama principal mediante pull request revisada por otro miembro.
+- Tareas en GitHub Projects (Kanban).
+- El código generado con agentes de IA se revisa y se entiende antes de integrarlo. Su uso se documenta en la wiki del proyecto ("Uso de IA en el desarrollo").
