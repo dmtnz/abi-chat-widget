@@ -80,8 +80,10 @@ Cómo se traducen los eventos de ADK (`src/transport/adk.ts`):
 - **Texto:** los trozos de texto (`partial: true`) se muestran según llegan. El evento final, con el texto completo, se ignora para no repetirlo.
 - **Eventos sin texto:** las transferencias entre agentes (`transfer_to_agent`) no se muestran.
 - **Errores:**
-  - Los errores de Gemini que mencionan 429, `RESOURCE_EXHAUSTED` o *quota* se muestran como error de cuota.
+  - Los errores de Gemini que mencionan 429, `RESOURCE_EXHAUSTED` o *quota* se muestran como error de cuota. ADK los envía como `_ResourceExhaustedError`.
   - El resto de errores se muestran como error del servidor.
+
+**Ojo con la cuota:** el plan gratuito de Gemini permite 15 peticiones por minuto a `gemini-3.5-flash-lite`, y cada mensaje gasta al menos dos (orquestador y subagente). Si se envían más de unos siete mensajes por minuto, el widget mostrará el aviso de cuota. Basta con esperar un minuto.
 
 ## Estructura
 

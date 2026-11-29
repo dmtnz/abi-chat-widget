@@ -106,6 +106,21 @@ describe("AdkTransport", () => {
     await expect(collect(transport.send(request, signal()))).rejects.toMatchObject({ code: "quota" });
   });
 
+  it("reconoce el error de cuota real de ADK (límite por minuto del plan gratuito)", async () => {
+    // Capturado el 29/11/2026 al pasar de 15 peticiones por minuto.
+    const real =
+      "_ResourceExhaustedError: \nOn how to mitigate this issue, please refer to:\n\n" +
+      "https://google.github.io/adk-docs/agents/models/google-gemini/#error-code-429-resource_exhausted\n\n\n" +
+      "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota…'}}";
+    const asEvent = transportFor([{ author: "root_agent", errorCode: "_ResourceExhaustedError", errorMessage: real }]);
+    const asFinal = transportFor([{ error: real, error_details: { error_type: "_ResourceExhaustedError" } }]);
+    const onlyName = transportFor([{ author: "root_agent", errorCode: "_ResourceExhaustedError" }]);
+
+    await expect(collect(asEvent.send(request, signal()))).rejects.toMatchObject({ code: "quota" });
+    await expect(collect(asFinal.send(request, signal()))).rejects.toMatchObject({ code: "quota" });
+    await expect(collect(onlyName.send(request, signal()))).rejects.toMatchObject({ code: "quota" });
+  });
+
   it("convierte otros errores de los agentes en error del servidor", async () => {
     const transport = transportFor([
       { author: "root_agent", errorCode: "ValueError", errorMessage: "No API key was provided." },

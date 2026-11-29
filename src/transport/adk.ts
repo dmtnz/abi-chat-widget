@@ -21,8 +21,11 @@ const APP_NAME = "kiara";
 /** El widget no tiene cuentas de usuario: todas las sesiones son del mismo usuario. */
 const USER_ID = "widget";
 
-/** Errores de cuota de Gemini (RNF-01), tal como los describe la API de Google. */
-const QUOTA_ERROR = /\b429\b|RESOURCE_EXHAUSTED|quota/i;
+/**
+ * Errores de cuota de Gemini (RNF-01). ADK los manda como `_ResourceExhaustedError`
+ * con el texto de Google («429 RESOURCE_EXHAUSTED… You exceeded your current quota»).
+ */
+const QUOTA_ERROR = /\b429\b|RESOURCE_?EXHAUSTED|quota/i;
 
 export class AdkTransport implements ChatTransport {
   private readonly endpoint: string;
