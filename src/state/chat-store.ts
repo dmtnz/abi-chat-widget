@@ -58,7 +58,7 @@ export interface ChatStoreOptions {
 }
 
 export const HANDOFF_NOTICES: Record<HandoffStatus, string> = {
-  queued: "Te pasamos con una persona del equipo de ABI. Te atenderá en cuanto esté disponible.",
+  queued: "Te pasamos con una persona del equipo de BABI. Te atenderá en cuanto esté disponible.",
   connected: "Un operador se ha unido a la conversación.",
 };
 

@@ -1,6 +1,6 @@
 # ABI · Widget de chat
 
-Ventanilla de chat flotante de **Kiara**, la asistente virtual del banco ficticio ABI. Se integra en cualquier página con una sola etiqueta `<script>`.
+Ventanilla de chat flotante de **Kiara**, la asistente virtual del banco ficticio BABI. Se integra en cualquier página con una sola etiqueta `<script>`.
 
 Proyecto de Sistemas Inteligentes (ULL, 2026-2027), grupo 3. Este repositorio solo contiene el frontend. El backend y los agentes están en [`kiara`](https://github.com/Kyrylo-Chvanov/kiara).
 

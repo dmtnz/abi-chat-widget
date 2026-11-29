@@ -11,7 +11,7 @@ import { Widget } from "./ui/Widget";
 export const TAG = "abi-chat";
 
 const GREETING =
-  "Hola, soy Kiara, la asistente virtual de ABI. Puedo resolver tus dudas, registrar una incidencia o ponerte en contacto con una persona del equipo. ¿En qué puedo ayudarte?";
+  "Hola, soy Kiara, la asistente virtual de BABI. Puedo resolver tus dudas, registrar una incidencia o ponerte en contacto con una persona del equipo. ¿En qué puedo ayudarte?";
 
 /**
  * <abi-chat>: el widget como Web Component.

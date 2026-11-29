@@ -31,7 +31,7 @@ Esa carpeta es **solo referencia** de diseño, componentes y textos. No se modif
 
 Solo se implementa la columna derecha, la del chat, convertida en ventanilla flotante. La barra lateral se ignora: nueva conversación, historial, buscar, configuración y cuenta de usuario.
 
-- **Identidad:** el banco se llama ABI y la asistente, **Kiara**. Tiene un avatar de robot con un punto verde de "en línea".
+- **Identidad:** el banco se llama BABI (antes ABI; ABI sigue siendo el nombre del proyecto) y la asistente, **Kiara**. Tiene un avatar de robot con un punto verde de "en línea".
 - **Estilo:** paleta en tonos azules suaves, fondo blanco o azul muy claro, esquinas redondeadas y sombras suaves.
 - **Cabecera:** avatar, "Kiara" y debajo "Asistente virtual". A la derecha, un indicador "Conexión segura" con un check.
 - **Mensajes:**

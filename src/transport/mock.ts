@@ -61,7 +61,7 @@ const RULES: { pattern: RegExp; reply: (incidentId: string) => Reply }[] = [
     pattern: /\bbloque/,
     reply: () => ({
       kind: "text",
-      text: "Puedes bloquear tu tarjeta desde la app de ABI, en Tarjetas › Bloquear tarjeta. Si la has perdido o te la han robado, dímelo y registro una incidencia para enviarte una nueva.",
+      text: "Puedes bloquear tu tarjeta desde la app de BABI, en Tarjetas › Bloquear tarjeta. Si la has perdido o te la han robado, dímelo y registro una incidencia para enviarte una nueva.",
     }),
   },
   {
@@ -75,14 +75,14 @@ const RULES: { pattern: RegExp; reply: (incidentId: string) => Reply }[] = [
     pattern: /\b(comision|comisiones|cuesta|coste|cobra|cobran)/,
     reply: () => ({
       kind: "text",
-      text: "La Cuenta ABI no tiene comisión de mantenimiento si recibes tu nómina o haces al menos tres pagos con tarjeta al mes. Las transferencias online en euros son gratuitas.",
+      text: "La Cuenta BABI no tiene comisión de mantenimiento si recibes tu nómina o haces al menos tres pagos con tarjeta al mes. Las transferencias online en euros son gratuitas.",
     }),
   },
   {
     pattern: /\btransferenc/,
     reply: () => ({
       kind: "text",
-      text: "Las transferencias entre cuentas de ABI llegan al momento. A otros bancos de la zona euro tardan un día hábil, o unos segundos si eliges transferencia inmediata.",
+      text: "Las transferencias entre cuentas de BABI llegan al momento. A otros bancos de la zona euro tardan un día hábil, o unos segundos si eliges transferencia inmediata.",
     }),
   },
   {
