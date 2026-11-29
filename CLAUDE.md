@@ -83,6 +83,7 @@ Hito H2 (FAQ funcionando desde la interfaz): 27/11/2026.
 
 ## Forma de trabajo
 
-- Una rama por funcionalidad. Fusión a la rama principal mediante pull request revisada por otro miembro.
+- **En este repo** (`abi-chat-widget`, solo lo usa Daniel): se trabaja directamente en `main`, sin ramas ni pull requests. Claude puede hacer commit y push a `main` sin pedir permiso.
+- **En el repo común `kiara`**: una rama por funcionalidad y fusión a la rama principal mediante pull request revisada por otro miembro.
 - Tareas en GitHub Projects (Kanban).
 - El código generado con agentes de IA se revisa y se entiende antes de integrarlo. Su uso se documenta en la wiki del proyecto ("Uso de IA en el desarrollo").
