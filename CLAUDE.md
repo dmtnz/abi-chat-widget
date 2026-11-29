@@ -13,7 +13,7 @@ Contexto del proyecto para Claude Code. Este repositorio contiene **solo el fron
 
 | Miembro | Rol | Dónde trabaja |
 | --- | --- | --- |
-| Kyrylo Chvanov | Coordinador y backend | Repo `github.com/Kyrylo-Chvanov/kiara`, directorio `api/` (la API aún no está implementada) |
+| Kyrylo Chvanov | Coordinador y backend | Repo `github.com/Kyrylo-Chvanov/kiara` (privado). Agentes con ADK en `src/kiara/` (orquestador, saludo, FAQ y derivación). Sin API propia: se sirven con `adk api_server`. Clonado en `../kiara` solo para leerlo |
 | Diego García Hernández | Subagentes y prompt engineering | Repo `kiara`, directorio `agents/` (con tests) |
 | Daniel Martínez Sopo | Interfaz, datos y pruebas | **Este repo** (separado para no mezclar npm con Python) |
 
@@ -71,7 +71,7 @@ Hito H2 (FAQ funcionando desde la interfaz): 27/11/2026.
 
 ## Pendiente de decidir con el equipo
 
-- **Contrato de la API.** Kyrylo aún no ha implementado `api/`. Hasta entonces, el widget debe hablar con el backend a través de una capa adaptadora con una **implementación simulada (mock) que haga streaming**, para poder cambiarla por la real sin tocar la interfaz. Hay que acordar con Kyrylo el endpoint, el formato de los mensajes y el mecanismo de streaming (SSE, WebSocket o fetch con `ReadableStream`).
+- **Conexión con los agentes (resuelto el 29/11/2026).** El widget habla directamente con el servidor de ADK (`adk api_server`, endpoint `/run_sse`) mediante `src/transport/adk.ts`, que es lo que se usa por defecto con `api-url`. La propuesta de contrato propio (`http.ts`, `api-type="abi"`) queda por si se hace una API propia. Sigue pendiente en los agentes: un agente de incidencias que devuelva el número (RF-03) y una derivación real a un operador (RF-04); ahora `escalation_agent` solo da un teléfono.
 - **Cómo se integra el widget en otra página.** Propuesta inicial, aún sin decidir: un único script que se incluye con una etiqueta `<script>` y se configura con atributos (por ejemplo, la URL de la API). Se podría usar un Web Component con Shadow DOM para que los estilos de la página anfitriona no interfieran.
 - **Herramientas de build.** El acta solo dice "HTML, CSS y JavaScript".
 

@@ -115,7 +115,13 @@
       <div class="test-box">
         <h2>Pruebas</h2>
         <p>
-          Errores simulados: escribe <code>#cuota</code>, <code>#red</code> o <code>#servidor</code>.
+          Responde: <strong id="api-status">el backend simulado</strong>.
+          <a id="toggle-api" href="?api=adk">Usar los agentes de kiara</a>
+          (antes hay que arrancar el servidor de ADK en <code>localhost:8000</code>, ver el README).
+        </p>
+        <p>
+          Errores simulados (solo con el backend simulado): escribe <code>#cuota</code>, <code>#red</code> o
+          <code>#servidor</code>.
         </p>
         <p>
           <button type="button" id="toggle-hostile">Activar CSS hostil</button>
@@ -128,6 +134,18 @@
 
     <script type="module" src="/src/main.ts"></script>
     <script>
+      // Con ?api=adk el widget habla con los agentes (servidor de ADK en localhost:8000).
+      // Este script se ejecuta antes que el módulo, así que el widget ya arranca con esos atributos.
+      if (new URLSearchParams(location.search).get("api") === "adk") {
+        const chat = document.querySelector("abi-chat");
+        chat.setAttribute("api-url", "http://localhost:8000");
+        chat.setAttribute("api-type", "adk");
+        document.getElementById("api-status").textContent = "los agentes de kiara (localhost:8000)";
+        const link = document.getElementById("toggle-api");
+        link.href = location.pathname;
+        link.textContent = "Volver al backend simulado";
+      }
+
       document.getElementById("toggle-hostile").addEventListener("click", (event) => {
         const on = document.documentElement.classList.toggle("hostil");
         event.currentTarget.textContent = on ? "Desactivar CSS hostil" : "Activar CSS hostil";

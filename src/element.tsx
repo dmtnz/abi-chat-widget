@@ -19,6 +19,7 @@ const GREETING =
  * Todo se pinta dentro de un Shadow DOM para que los estilos de la página y
  * los del widget no se mezclen. Atributos (se leen al insertarlo en la página):
  *   api-url   URL de la API. Sin ella se usa el backend simulado.
+ *   api-type  adk (por defecto, servidor de ADK) o abi (nuestro contrato).
  *   position  bottom-right (por defecto) o bottom-left.
  *   open      el chat empieza abierto.
  */
@@ -43,7 +44,7 @@ export class AbiChatElement extends HTMLElement {
     const sessionId = saved?.sessionId ?? newId();
 
     const store = createChatStore({
-      transport: createTransport(config.apiUrl),
+      transport: createTransport(config.apiUrl, config.apiType),
       sessionId,
       initialMessages: saved?.messages.length ? saved.messages : [greeting()],
       initialHandoff: saved?.handoff ?? null,

@@ -10,18 +10,19 @@ Con el elemento, para elegir dónde se coloca en el HTML:
 
 ```html
 <script src="abi-chat.js" defer></script>
-<abi-chat api-url="https://…/chat"></abi-chat>
+<abi-chat api-url="http://localhost:8000"></abi-chat>
 ```
 
 O solo con el script, que crea el elemento al cargar la página:
 
 ```html
-<script src="abi-chat.js" data-api-url="https://…/chat" defer></script>
+<script src="abi-chat.js" data-api-url="http://localhost:8000" defer></script>
 ```
 
 | Atributo de `<abi-chat>` | Atributo del `<script>` | Qué hace |
 | --- | --- | --- |
-| `api-url` | `data-api-url` | URL de la API. **Si falta, se usa el backend simulado.** |
+| `api-url` | `data-api-url` | URL del servidor de los agentes. **Si falta, se usa el backend simulado.** |
+| `api-type` | `data-api-type` | `adk` (por defecto): el servidor de ADK. `abi`: nuestra propuesta de contrato, para una API propia futura. |
 | `position` | `data-position` | `bottom-right` (por defecto) o `bottom-left`. |
 | `open` | `data-open` | El chat empieza abierto. |
 | — | `data-mount="manual"` | No crea el elemento automáticamente (por ejemplo, en una SPA que lo inserta más tarde). |
@@ -56,6 +57,32 @@ Sin `api-url`, el widget responde con datos ficticios y en streaming, con un eje
 | `#red` | La conexión se corta a mitad de respuesta |
 | `#servidor` | Error del servidor |
 
+### Con los agentes de verdad (servidor de ADK)
+
+El widget habla directamente con el servidor que trae ADK (`adk api_server`), usando los agentes del repo [`kiara`](https://github.com/Kyrylo-Chvanov/kiara). Hace falta [uv](https://docs.astral.sh/uv/) y una clave de Gemini (gratis en Google AI Studio).
+
+1. Clona `kiara` al lado de este repo e instala sus dependencias (uv instala también Python 3.14):
+   ```bash
+   cd .. && git clone https://github.com/Kyrylo-Chvanov/kiara.git && cd kiara && uv sync
+   ```
+2. Pon la clave en `kiara/.env` (git lo ignora): `GOOGLE_API_KEY=tu-clave`.
+3. Arranca el servidor desde `kiara/src`:
+   ```bash
+   uv run adk api_server --port 8000 --allow_origins http://localhost:5173 --auto_create_session
+   ```
+   - `--allow_origins` permite que la página del widget llame al servidor (CORS).
+   - `--auto_create_session` crea la sesión con el primer mensaje. Sin él, ADK responde 404.
+4. Con `npm run dev` en marcha, abre http://localhost:5173/?api=adk. La página de demo tiene un enlace para cambiar entre los agentes y el backend simulado.
+
+Cómo se traducen los eventos de ADK (`src/transport/adk.ts`):
+
+- **Petición:** `POST {api-url}/run_sse` con `appName: "kiara"`, `userId: "widget"`, el `sessionId` del widget y el mensaje, con `streaming: true`.
+- **Texto:** los trozos de texto (`partial: true`) se muestran según llegan. El evento final, con el texto completo, se ignora para no repetirlo.
+- **Eventos sin texto:** las transferencias entre agentes (`transfer_to_agent`) no se muestran.
+- **Errores:**
+  - Los errores de Gemini que mencionan 429, `RESOURCE_EXHAUSTED` o *quota* se muestran como error de cuota.
+  - El resto de errores se muestran como error del servidor.
+
 ## Estructura
 
 ```
@@ -65,7 +92,8 @@ src/
 ├─ transport/         capa adaptadora con el backend
 │  ├─ types.ts        contrato que conoce la interfaz (ChatTransport, ChatEvent, ChatError)
 │  ├─ mock.ts         backend simulado con streaming
-│  ├─ http.ts         API real por SSE (provisional, ver abajo)
+│  ├─ adk.ts          servidor de ADK (los agentes de kiara)
+│  ├─ http.ts         nuestra propuesta de contrato (para una API propia, ver abajo)
 │  └─ sse.ts          lector de text/event-stream
 ├─ state/             estado de la conversación, sin dependencias de la interfaz
 └─ ui/                componentes de Preact y estilos (portados del prototipo)
@@ -74,7 +102,9 @@ tests/                Vitest: transporte, lector SSE, estado y Web Component
 
 La interfaz solo habla con `ChatTransport`. Para cambiar el backend simulado por la API real solo hay que tocar `src/transport/`.
 
-## Contrato de la API (propuesta, pendiente de acordar)
+## Contrato propio (propuesta, sin implementar)
+
+De momento no hace falta: el widget usa el servidor de ADK. Queda por si el equipo hace una API propia en `kiara`, por ejemplo para enviar el número de incidencia o el estado de la derivación como eventos aparte. Se activa con `api-type="abi"`.
 
 ```
 POST {api-url}
