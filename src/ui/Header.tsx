@@ -4,7 +4,7 @@ import { Icon } from "./Icon";
 
 const STATUS_TEXT: Record<HandoffStatus | "none", string> = {
   none: "Virtual assistant",
-  queued: "Waiting for a team member",
+  queued: "Waiting for our team",
   connected: "Team member connected",
 };
 

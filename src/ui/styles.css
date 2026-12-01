@@ -212,6 +212,9 @@ input:focus-visible {
   margin-top: 2px;
   color: #7789a7;
   font-size: 11px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .agent-info .status-handoff {
@@ -221,9 +224,12 @@ input:focus-visible {
 
 .secure-label {
   display: flex;
+  flex-shrink: 0;
   align-items: center;
   gap: 6px;
   margin-left: auto;
+  padding-left: 8px;
+  white-space: nowrap;
   color: #7486a3;
   font-size: 11px;
 }
