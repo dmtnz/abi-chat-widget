@@ -59,29 +59,41 @@ Sin `api-url`, el widget responde con datos ficticios y en streaming, con un eje
 
 ### Con los agentes de verdad (servidor de ADK)
 
-El widget habla directamente con el servidor que trae ADK (`adk api_server`), usando los agentes del repo [`kiara`](https://github.com/Kyrylo-Chvanov/kiara). Hace falta [uv](https://docs.astral.sh/uv/) y una clave de Gemini (gratis en Google AI Studio).
+El widget habla con el servidor de los agentes del repo [`kiara`](https://github.com/Kyrylo-Chvanov/kiara): el de ADK más las rutas del panel de operador (`kiara.server`). Hace falta [uv](https://docs.astral.sh/uv/) y una clave de Gemini (gratis en Google AI Studio).
 
 1. Clona `kiara` al lado de este repo e instala sus dependencias (uv instala también Python 3.14):
    ```bash
    cd .. && git clone https://github.com/Kyrylo-Chvanov/kiara.git && cd kiara && uv sync
    ```
 2. Pon la clave en `kiara/.env` (git lo ignora): `GOOGLE_API_KEY=tu-clave`.
-3. Arranca el servidor desde `kiara/src`:
+3. Arranca el servidor desde la carpeta `kiara`:
    ```bash
-   uv run adk api_server --port 8000 --allow_origins http://localhost:5173 --auto_create_session
+   uv run uvicorn kiara.server:app --port 8000
    ```
-   - `--allow_origins` permite que la página del widget llame al servidor (CORS).
-   - `--auto_create_session` crea la sesión con el primer mensaje. Sin él, ADK responde 404.
+   Crea la sesión con el primer mensaje y permite peticiones desde `http://localhost:5173` (CORS). Para otros orígenes, usa la variable `KIARA_ALLOWED_ORIGINS`.
 4. Con `npm run dev` en marcha, abre http://localhost:5173/?api=adk. La página de demo tiene un enlace para cambiar entre los agentes y el backend simulado.
+
+También funciona con `adk api_server --auto_create_session --allow_origins http://localhost:5173` desde `kiara/src`, pero sin las rutas del panel de operador.
 
 Cómo se traducen los eventos de ADK (`src/transport/adk.ts`):
 
 - **Petición:** `POST {api-url}/run_sse` con `appName: "kiara"`, `userId: "widget"`, el `sessionId` del widget y el mensaje, con `streaming: true`.
 - **Texto:** los trozos de texto (`partial: true`) se muestran según llegan. El evento final, con el texto completo, se ignora para no repetirlo.
-- **Eventos sin texto:** las transferencias entre agentes (`transfer_to_agent`) no se muestran.
+- **Eventos sin texto:** las transferencias entre agentes (`transfer_to_agent`) y las llamadas a herramientas no se muestran.
+- **Derivación (RF-04):** cuando el agente de derivación usa la herramienta `request_handoff` y responde `queued`, el widget pasa al estado «Waiting for our team» y muestra el aviso de derivación.
 - **Errores:**
   - Los errores de Gemini que mencionan 429, `RESOURCE_EXHAUSTED` o *quota* se muestran como error de cuota. ADK los envía como `_ResourceExhaustedError`.
   - El resto de errores se muestran como error del servidor.
+
+### Panel de operador
+
+Con el servidor de `kiara` y `npm run dev` en marcha, abre http://localhost:5173/operator.html (otra URL del servidor con `?api=…`).
+
+- Lista las conversaciones que el agente de derivación ha metido en la cola, primero las que esperan. Se actualiza cada 5 segundos.
+- Al pulsar una, muestra el historial completo de la conversación (lo que dijo el cliente y Kiara, y las incidencias registradas).
+- «Mark as attended» la marca como atendida.
+
+Es un panel simulado: el operador no puede escribir al cliente desde aquí. Para eso haría falta un canal del servidor al widget.
 
 **Ojo con la cuota:** el plan gratuito de Gemini permite 15 peticiones por minuto a `gemini-3.5-flash-lite`, y cada mensaje gasta al menos dos (orquestador y subagente). Si se envían más de unos siete mensajes por minuto, el widget mostrará el aviso de cuota. Basta con esperar un minuto.
 
@@ -91,6 +103,7 @@ Cómo se traducen los eventos de ADK (`src/transport/adk.ts`):
 src/
 ├─ main.ts            punto de entrada: registra <abi-chat> y lo monta solo si hace falta
 ├─ element.tsx        el Web Component: Shadow DOM, atributos y conversación guardada
+├─ operator/          panel de operador (operator.html)
 ├─ transport/         capa adaptadora con el backend
 │  ├─ types.ts        contrato que conoce la interfaz (ChatTransport, ChatEvent, ChatError)
 │  ├─ mock.ts         backend simulado con streaming
