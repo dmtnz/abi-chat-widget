@@ -11,9 +11,13 @@ import { ChatError, type ChatEvent, type ChatRequest, type ChatTransport } from 
  *     "streaming": true }
  *   → 200 text/event-stream, con una línea `data: {evento de ADK}` por evento
  *
- * El servidor tiene que arrancarse con `--auto_create_session` (el widget no
- * crea la sesión antes de hablar) y con `--allow_origins` para el origen de
- * la página. Comprobado con ADK 2.15.
+ * El servidor tiene que crear las sesiones automáticamente (el widget no
+ * crea la sesión antes de hablar) y permitir el origen de la página (CORS).
+ * Así lo hace `kiara.server`, y también `adk api_server` con
+ * `--auto_create_session` y `--allow_origins`. Comprobado con ADK 2.15.
+ *
+ * La derivación a una persona (RF-04) se detecta cuando el agente de
+ * derivación usa la herramienta `request_handoff` y esta responde «queued».
  */
 
 /** Nombre de la app de ADK: la carpeta `src/kiara` del repo de Kyrylo. */
@@ -26,6 +30,9 @@ const USER_ID = "widget";
  * con el texto de Google («429 RESOURCE_EXHAUSTED… You exceeded your current quota»).
  */
 const QUOTA_ERROR = /\b429\b|RESOURCE_?EXHAUSTED|quota/i;
+
+/** Herramienta del agente de derivación que mete la conversación en la cola de operadores. */
+const HANDOFF_TOOL = "request_handoff";
 
 export class AdkTransport implements ChatTransport {
   private readonly endpoint: string;
@@ -65,8 +72,10 @@ export class AdkTransport implements ChatTransport {
     const assembler = new TextAssembler();
     try {
       for await (const message of parseSse(response.body)) {
-        const delta = assembler.read(parseEvent(message.data));
+        const event = parseEvent(message.data);
+        const delta = assembler.read(event);
         if (delta) yield { type: "text", delta };
+        if (isQueuedHandoff(event)) yield { type: "handoff", status: "queued" };
       }
     } catch (error) {
       if (signal.aborted || error instanceof ChatError) throw error;
@@ -139,6 +148,15 @@ function visibleText(event: AdkEvent): string {
     .filter((part): part is { text: string } => typeof part?.text === "string" && part.thought !== true)
     .map((part) => part.text)
     .join("");
+}
+
+/** El agente de derivación ha metido la conversación en la cola de operadores. */
+function isQueuedHandoff(event: AdkEvent): boolean {
+  const parts = event.content?.parts;
+  if (!Array.isArray(parts)) return false;
+  return parts.some(
+    (part) => part?.functionResponse?.name === HANDOFF_TOOL && part.functionResponse.response?.status === "queued",
+  );
 }
 
 function toChatError(detail: string): ChatError {

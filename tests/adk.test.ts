@@ -97,6 +97,35 @@ describe("AdkTransport", () => {
     expect(textOf(events)).toBe("Hola.\n\nAbrimos a las 8.");
   });
 
+  it("detecta la derivación cuando el agente usa request_handoff", async () => {
+    const call = { functionCall: { name: "request_handoff", args: { reason: "Wants a person" } } };
+    const response = {
+      functionResponse: { name: "request_handoff", response: { status: "queued", handoff: { number: "HO-000001" } } },
+    };
+    const events = await collect(
+      transportFor([
+        { author: "escalation_agent", content: { parts: [call] } },
+        { author: "escalation_agent", content: { parts: [response] } },
+        { author: "escalation_agent", partial: true, ...text("Your conversation is now in the queue.") },
+      ]).send(request, signal()),
+    );
+
+    expect(events).toContainEqual({ type: "handoff", status: "queued" });
+    expect(textOf(events)).toBe("Your conversation is now in the queue.");
+  });
+
+  it("no marca derivación cuando el agente usa otra herramienta", async () => {
+    const response = { functionResponse: { name: "create_incident", response: { status: "created" } } };
+    const events = await collect(
+      transportFor([
+        { author: "incident_agent", content: { parts: [response] } },
+        { author: "incident_agent", ...text("Your incident number is INC-000001.") },
+      ]).send(request, signal()),
+    );
+
+    expect(events.some((e) => e.type === "handoff")).toBe(false);
+  });
+
   it("convierte un error de cuota de Gemini en error de cuota", async () => {
     const transport = transportFor([
       { author: "faq_agent", partial: true, ...text("Si ") },
