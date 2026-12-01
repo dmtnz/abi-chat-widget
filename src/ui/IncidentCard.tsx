@@ -25,13 +25,13 @@ export function IncidentCard({ id }: { id: string }) {
   return (
     <div class="incident">
       <div class="incident-body">
-        <span class="incident-label">Número de incidencia</span>
+        <span class="incident-label">Incident number</span>
         <span class="incident-id">{id}</span>
       </div>
       {canCopy && (
-        <button type="button" class="incident-copy" onClick={copy} aria-label={`Copiar el número ${id}`}>
+        <button type="button" class="incident-copy" onClick={copy} aria-label={`Copy number ${id}`}>
           <Icon name={copied ? "check" : "copy"} />
-          <span aria-live="polite">{copied ? "Copiado" : "Copiar"}</span>
+          <span aria-live="polite">{copied ? "Copied" : "Copy"}</span>
         </button>
       )}
     </div>

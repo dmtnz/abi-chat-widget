@@ -37,7 +37,7 @@ export function Widget({ store, position, initiallyOpen }: WidgetProps) {
   const send = (text: string) => void store.send(text);
 
   return (
-    <div class="root" data-position={position}>
+    <div class="root" lang="en" data-position={position}>
       {open ? (
         <section
           class="panel"
@@ -52,7 +52,7 @@ export function Widget({ store, position, initiallyOpen }: WidgetProps) {
           <Composer pending={state.pending} onSend={send} inputRef={inputRef} />
         </section>
       ) : (
-        <button type="button" class="launcher" ref={launcherRef} aria-label="Abrir el chat con Kiara" onClick={() => toggle(true)}>
+        <button type="button" class="launcher" ref={launcherRef} aria-label="Open chat with Kiara" onClick={() => toggle(true)}>
           <Avatar size="large" />
         </button>
       )}

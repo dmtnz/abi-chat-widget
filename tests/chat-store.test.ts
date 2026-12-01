@@ -22,12 +22,12 @@ describe("createChatStore", () => {
       if (last?.role === "agent") snapshots.push(last.text);
     });
 
-    await store.send("  ¿Qué horario tenéis?  ");
+    await store.send("  What are your opening hours?  ");
 
     const { messages, pending } = store.getState();
     expect(pending).toBe(false);
     expect(messages.map((m) => m.role)).toEqual(["user", "agent"]);
-    expect(messages[0].text).toBe("¿Qué horario tenéis?");
+    expect(messages[0].text).toBe("What are your opening hours?");
     expect(messages[1].status).toBe("complete");
     // El texto ha ido creciendo poco a poco (streaming).
     expect(new Set(snapshots).size).toBeGreaterThan(5);
@@ -36,30 +36,30 @@ describe("createChatStore", () => {
   it("guarda el número de incidencia en el mensaje", async () => {
     const store = createChatStore({ transport: instantMock(124), sessionId: "s1" });
 
-    await store.send("He perdido mi tarjeta");
+    await store.send("I lost my card");
 
     expect(store.getState().messages.at(-1)?.incidents).toEqual(["INC-000124"]);
   });
 
   it("detecta el número de incidencia aunque solo venga en el texto", async () => {
-    const transport = scripted([{ type: "text", delta: "Tu número es INC-000777." }, { type: "done" }]);
+    const transport = scripted([{ type: "text", delta: "Your number is INC-000777." }, { type: "done" }]);
     const store = createChatStore({ transport, sessionId: "s1" });
 
-    await store.send("Tengo un problema");
+    await store.send("I have a problem");
 
     expect(store.getState().messages.at(-1)?.incidents).toEqual(["INC-000777"]);
   });
 
   it("marca la derivación y añade un aviso una sola vez", async () => {
     const transport = scripted([
-      { type: "text", delta: "Te paso." },
+      { type: "text", delta: "Transferring you." },
       { type: "handoff", status: "queued" },
       { type: "handoff", status: "queued" },
       { type: "done" },
     ]);
     const store = createChatStore({ transport, sessionId: "s1" });
 
-    await store.send("Quiero hablar con una persona");
+    await store.send("I want to talk to a person");
 
     const { handoff, messages } = store.getState();
     expect(handoff).toBe("queued");
@@ -69,7 +69,7 @@ describe("createChatStore", () => {
   it("muestra el error de cuota, quita la burbuja vacía y no se queda bloqueado", async () => {
     const store = createChatStore({ transport: instantMock(), sessionId: "s1" });
 
-    await store.send("#cuota");
+    await store.send("#quota");
 
     const { error, pending, messages } = store.getState();
     expect(error).toEqual({ code: "quota" });
@@ -78,13 +78,13 @@ describe("createChatStore", () => {
   });
 
   it("conserva la respuesta parcial si se corta a medias", async () => {
-    const transport = scripted([{ type: "text", delta: "Empiezo a" }], new ChatError("network"));
+    const transport = scripted([{ type: "text", delta: "Let me" }], new ChatError("network"));
     const store = createChatStore({ transport, sessionId: "s1" });
 
-    await store.send("hola");
+    await store.send("hello");
 
     const last = store.getState().messages.at(-1);
-    expect(last).toMatchObject({ role: "agent", text: "Empiezo a", status: "interrupted" });
+    expect(last).toMatchObject({ role: "agent", text: "Let me", status: "interrupted" });
     expect(store.getState().error).toEqual({ code: "network" });
   });
 
@@ -94,20 +94,20 @@ describe("createChatStore", () => {
       async *send() {
         calls++;
         if (calls === 1) throw new ChatError("quota");
-        yield { type: "text", delta: "Ya funciona." };
+        yield { type: "text", delta: "It works now." };
         yield { type: "done" };
       },
     };
     const store = createChatStore({ transport, sessionId: "s1" });
 
-    await store.send("hola");
+    await store.send("hello");
     await store.retry();
 
     const { messages, error } = store.getState();
     expect(error).toBeNull();
     expect(messages.map((m) => [m.role, m.text])).toEqual([
-      ["user", "hola"],
-      ["agent", "Ya funciona."],
+      ["user", "hello"],
+      ["agent", "It works now."],
     ]);
   });
 
@@ -115,17 +115,17 @@ describe("createChatStore", () => {
     const store = createChatStore({ transport: instantMock(), sessionId: "s1" });
 
     await store.send("   ");
-    const first = store.send("hola");
-    const second = store.send("otra cosa");
+    const first = store.send("hello");
+    const second = store.send("something else");
     await Promise.all([first, second]);
 
-    expect(store.getState().messages.filter((m) => m.role === "user").map((m) => m.text)).toEqual(["hola"]);
+    expect(store.getState().messages.filter((m) => m.role === "user").map((m) => m.text)).toEqual(["hello"]);
   });
 
   it("al cancelar no muestra error", async () => {
     const store = createChatStore({ transport: instantMock(), sessionId: "s1" });
 
-    const sending = store.send("hola");
+    const sending = store.send("hello");
     store.cancel();
     await sending;
 

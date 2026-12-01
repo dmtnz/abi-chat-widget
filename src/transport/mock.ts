@@ -9,9 +9,9 @@ import { ChatError, type ChatEvent, type ChatRequest, type ChatTransport } from 
  * el streaming. Todos los datos son ficticios (RNF-07).
  *
  * Palabras de prueba para forzar errores:
- *   #cuota    → error de cuota antes de responder (RNF-01)
- *   #red      → la conexión se corta a mitad de la respuesta
- *   #servidor → error del servidor
+ *   #quota   → error de cuota antes de responder (RNF-01)
+ *   #network → la conexión se corta a mitad de la respuesta
+ *   #server  → error del servidor
  */
 
 type Range = readonly [min: number, max: number];
@@ -31,78 +31,78 @@ type Reply =
   | { kind: "error"; code: ChatError["code"]; partialText?: string };
 
 const FALLBACK =
-  "No estoy segura de haberte entendido. Puedo resolver dudas frecuentes (horarios, comisiones, tarjetas o transferencias), registrar una incidencia o pasarte con una persona del equipo.";
+  "I'm not sure I understood you. I can answer frequently asked questions (opening hours, fees, cards or transfers), register an incident or put you in touch with a member of our team.";
 
 /** Reglas en orden de prioridad: gana la primera que encaja. */
 const RULES: { pattern: RegExp; reply: (incidentId: string) => Reply }[] = [
-  { pattern: /#cuota/, reply: () => ({ kind: "error", code: "quota" }) },
+  { pattern: /#quota/, reply: () => ({ kind: "error", code: "quota" }) },
   {
-    pattern: /#red/,
-    reply: () => ({ kind: "error", code: "network", partialText: "Déjame comprobarlo un momento, porque" }),
+    pattern: /#network/,
+    reply: () => ({ kind: "error", code: "network", partialText: "Let me check that for a moment, because" }),
   },
-  { pattern: /#servidor/, reply: () => ({ kind: "error", code: "server" }) },
+  { pattern: /#server/, reply: () => ({ kind: "error", code: "server" }) },
   {
-    pattern: /\b(perdid|robad|robo|extravi)/,
+    pattern: /\b(lost|stolen|steal|theft|missing)\b/,
     reply: (id) => ({
       kind: "text",
       incident: true,
-      text: `Siento lo de tu tarjeta. He registrado la incidencia y la he bloqueado de forma preventiva para que nadie pueda usarla.\n\nTu número de incidencia es ${id}. Guárdalo para consultar cómo va.`,
+      text: `I'm sorry about your card. I've registered the incident and blocked the card as a precaution so no one can use it.\n\nYour incident number is ${id}. Keep it to check on its progress.`,
     }),
   },
   {
-    pattern: /\b(persona|humano|operador|operadora|agente|gestor|gestora)\b/,
+    pattern: /\b(person|human|operator|advisor|representative|someone)\b/,
     reply: () => ({
       kind: "text",
       handoff: true,
-      text: "Entendido. Voy a pasarte con una persona de nuestro equipo. En cuanto haya alguien disponible, seguirá la conversación aquí mismo.",
+      text: "Understood. I'm transferring you to a member of our team. As soon as someone is available, they'll continue the conversation right here.",
     }),
   },
   {
-    pattern: /\bbloque/,
+    pattern: /\b(block|freeze)/,
     reply: () => ({
       kind: "text",
-      text: "Puedes bloquear tu tarjeta desde la app de BABI, en Tarjetas › Bloquear tarjeta. Si la has perdido o te la han robado, dímelo y registro una incidencia para enviarte una nueva.",
+      text: "You can block your card in the BABI app, under Cards › Freeze card. If it was lost or stolen, tell me and I'll register an incident to send you a new one.",
     }),
   },
   {
-    pattern: /\b(horario|horas?|abre|abren|abiert|cierra|cierran)\b/,
+    pattern: /\b(hours|opening|schedule|closing|are you open|when do you (open|close))\b/,
     reply: () => ({
       kind: "text",
-      text: "Nuestras oficinas abren de lunes a viernes, de 8:30 a 14:30. En este chat y por teléfono te atendemos todos los días, de 8:00 a 22:00.",
+      text: "Our branches are open Monday to Friday, from 8:30 to 14:30. In this chat and by phone we're available every day, from 8:00 to 22:00.",
     }),
   },
   {
-    pattern: /\b(comision|comisiones|cuesta|coste|cobra|cobran)/,
+    pattern: /\b(fees?|commissions?|cost|costs|how much does)\b/,
     reply: () => ({
       kind: "text",
-      text: "La Cuenta BABI no tiene comisión de mantenimiento si recibes tu nómina o haces al menos tres pagos con tarjeta al mes. Las transferencias online en euros son gratuitas.",
+      text: "The BABI Account has no maintenance fee if your salary is paid into it or you make at least three card payments a month. Online transfers in euros are free.",
     }),
   },
   {
-    pattern: /\btransferenc/,
+    pattern: /\btransfer/,
     reply: () => ({
       kind: "text",
-      text: "Las transferencias entre cuentas de BABI llegan al momento. A otros bancos de la zona euro tardan un día hábil, o unos segundos si eliges transferencia inmediata.",
+      text: "Transfers between BABI accounts arrive instantly. Transfers to other banks in the euro area take one business day, or a few seconds if you choose an instant transfer.",
     }),
   },
   {
-    pattern: /\b(incidencia|problema|reclamacion|queja|no funciona|cargo)/,
+    pattern: /\b(incident|problem|issue|complaint|not working|doesn't work|charge)/,
     reply: (id) => ({
       kind: "text",
       incident: true,
-      text: `He registrado tu incidencia con el número ${id}. Nuestro equipo la revisará en un plazo máximo de 48 horas y te avisaremos cuando esté resuelta.`,
+      text: `I've registered your incident with number ${id}. Our team will review it within 48 hours and let you know when it's resolved.`,
     }),
   },
   {
-    pattern: /\b(hola|buenas|buenos dias)\b/,
+    pattern: /\b(hello|hi|hey|good (morning|afternoon|evening))\b/,
     reply: () => ({
       kind: "text",
-      text: "¡Hola! ¿En qué puedo ayudarte? Puedo resolver dudas frecuentes, registrar una incidencia o ponerte en contacto con una persona del equipo.",
+      text: "Hi! How can I help you? I can answer frequently asked questions, register an incident or put you in touch with a member of our team.",
     }),
   },
   {
-    pattern: /\bgracias\b/,
-    reply: () => ({ kind: "text", text: "¡De nada! Si necesitas algo más, aquí estoy." }),
+    pattern: /\b(thanks|thank you)\b/,
+    reply: () => ({ kind: "text", text: "You're welcome! If you need anything else, I'm here." }),
   },
 ];
 

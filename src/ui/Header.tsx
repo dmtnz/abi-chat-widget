@@ -3,9 +3,9 @@ import { Avatar } from "./Avatar";
 import { Icon } from "./Icon";
 
 const STATUS_TEXT: Record<HandoffStatus | "none", string> = {
-  none: "Asistente virtual",
-  queued: "Esperando a un operador",
-  connected: "Operador conectado",
+  none: "Virtual assistant",
+  queued: "Waiting for a team member",
+  connected: "Team member connected",
 };
 
 interface HeaderProps {
@@ -26,9 +26,9 @@ export function Header({ handoff, titleId, onMinimize }: HeaderProps) {
         <span class="secure-check" aria-hidden="true">
           ✓
         </span>
-        <span class="secure-text">Conexión segura</span>
+        <span class="secure-text">Secure connection</span>
       </div>
-      <button type="button" class="icon-button" aria-label="Minimizar el chat" onClick={onMinimize}>
+      <button type="button" class="icon-button" aria-label="Minimize chat" onClick={onMinimize}>
         <Icon name="chevronDown" />
       </button>
     </header>

@@ -1,6 +1,6 @@
 # ABI · Widget de chat
 
-Ventanilla de chat flotante de **Kiara**, la asistente virtual del banco ficticio BABI. Se integra en cualquier página con una sola etiqueta `<script>`.
+Ventanilla de chat flotante de **Kiara**, la asistente virtual del banco ficticio BABI. Se integra en cualquier página con una sola etiqueta `<script>`. La interfaz está en inglés.
 
 Proyecto de Sistemas Inteligentes (ULL, 2026-2027), grupo 3. Este repositorio solo contiene el frontend. El backend y los agentes están en [`kiara`](https://github.com/Kyrylo-Chvanov/kiara).
 
@@ -46,16 +46,16 @@ npm run build      # genera dist/abi-chat.js (un solo archivo, con el CSS dentro
 
 ### Backend simulado
 
-Sin `api-url`, el widget responde con datos ficticios y en streaming, con un ejemplo por subagente:
+Sin `api-url`, el widget responde con datos ficticios y en streaming, con un ejemplo por subagente. Las respuestas simuladas están en inglés, como la interfaz:
 
 | Prueba a escribir | Qué pasa |
 | --- | --- |
-| «¿Cuál es el horario de atención?», «¿Cobráis comisiones?», «¿Cuánto tarda una transferencia?» | Pregunta frecuente |
-| «He perdido mi tarjeta», «Tengo un problema con un cargo» | Registra una incidencia (`INC-000124`, `INC-000125`…) |
-| «Quiero hablar con una persona» | Deriva la conversación a un operador |
-| `#cuota` | Error de cuota de Gemini (RNF-01) |
-| `#red` | La conexión se corta a mitad de respuesta |
-| `#servidor` | Error del servidor |
+| «What are your opening hours?», «Do you charge any fees?», «How long does a transfer take?» | Pregunta frecuente |
+| «I lost my card», «I have a problem with a charge» | Registra una incidencia (`INC-000124`, `INC-000125`…) |
+| «I want to talk to a person» | Deriva la conversación a un operador |
+| `#quota` | Error de cuota de Gemini (RNF-01) |
+| `#network` | La conexión se corta a mitad de respuesta |
+| `#server` | Error del servidor |
 
 ### Con los agentes de verdad (servidor de ADK)
 

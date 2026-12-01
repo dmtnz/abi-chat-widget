@@ -27,16 +27,16 @@ export function Composer({ pending, onSend, inputRef }: ComposerProps) {
           ref={inputRef}
           value={draft}
           onInput={(event) => setDraft(event.currentTarget.value)}
-          placeholder="Escribe tu mensaje…"
-          aria-label="Mensaje para Kiara"
+          placeholder="Type your message…"
+          aria-label="Message for Kiara"
           autocomplete="off"
           maxLength={1000}
         />
-        <button class="send-button" type="submit" aria-label="Enviar mensaje" disabled={!canSend}>
+        <button class="send-button" type="submit" aria-label="Send message" disabled={!canSend}>
           <Icon name="send" />
         </button>
       </form>
-      <p class="disclaimer">Kiara puede cometer errores. Verifica la información importante.</p>
+      <p class="disclaimer">Kiara can make mistakes. Check important information.</p>
     </div>
   );
 }

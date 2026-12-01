@@ -40,7 +40,7 @@ describe("<abi-chat>", () => {
 
     const dialog = shadow.querySelector('[role="dialog"]');
     expect(dialog).not.toBeNull();
-    expect(dialog!.textContent).toContain("Hola, soy Kiara");
+    expect(dialog!.textContent).toContain("Hi, I'm Kiara");
     expect(shadow.querySelectorAll(".suggestions button")).toHaveLength(3);
     expect(shadow.activeElement).toBe(shadow.querySelector("input"));
   });

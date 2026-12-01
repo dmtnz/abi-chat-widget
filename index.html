@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="es">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>BABI · Demo del widget de chat</title>
+    <title>BABI · Chat widget demo</title>
     <link rel="icon" href="data:," />
     <style>
       /* Página de ejemplo: simula la web de un banco (ficticio) que integra el widget. */
@@ -87,45 +87,45 @@
   <body>
     <header>
       <strong>BABI</strong>
-      <span>Banca para personas · Banco ficticio</span>
+      <span>Banking for people · Fictional bank</span>
     </header>
 
     <main>
-      <h1>Tu banco, sin esperas</h1>
+      <h1>Your bank, without the wait</h1>
       <p>
-        Esta es una página de ejemplo para probar el widget de chat. Kiara aparece en la esquina inferior
-        derecha. Sin el atributo <code>api-url</code>, el widget usa el backend simulado.
+        This is a sample page to try out the chat widget. Kiara appears in the bottom right corner.
+        Without the <code>api-url</code> attribute, the widget uses the simulated backend.
       </p>
 
       <div class="cards">
         <div class="card">
-          <h2>Preguntas frecuentes</h2>
-          <p>Prueba: «¿Cuál es el horario de atención?» o «¿Cobráis comisiones?»</p>
+          <h2>Frequently asked questions</h2>
+          <p>Try: “How much can I transfer per day?” or “Do you charge any fees?”</p>
         </div>
         <div class="card">
-          <h2>Incidencias</h2>
-          <p>Prueba: «He perdido mi tarjeta» o «Tengo un problema con un cargo».</p>
+          <h2>Incidents</h2>
+          <p>Try: “I lost my card” or “I have a problem with a charge”.</p>
         </div>
         <div class="card">
-          <h2>Derivación</h2>
-          <p>Prueba: «Quiero hablar con una persona».</p>
+          <h2>Handoff</h2>
+          <p>Try: “I want to talk to a person”.</p>
         </div>
       </div>
 
       <div class="test-box">
-        <h2>Pruebas</h2>
+        <h2>Testing</h2>
         <p>
-          Responde: <strong id="api-status">el backend simulado</strong>.
-          <a id="toggle-api" href="?api=adk">Usar los agentes de kiara</a>
-          (antes hay que arrancar el servidor de ADK en <code>localhost:8000</code>, ver el README).
+          Answering: <strong id="api-status">the simulated backend</strong>.
+          <a id="toggle-api" href="?api=adk">Use the kiara agents</a>
+          (start the ADK server on <code>localhost:8000</code> first, see the README).
         </p>
         <p>
-          Errores simulados (solo con el backend simulado): escribe <code>#cuota</code>, <code>#red</code> o
-          <code>#servidor</code>.
+          Simulated errors (simulated backend only): type <code>#quota</code>, <code>#network</code> or
+          <code>#server</code>.
         </p>
         <p>
-          <button type="button" id="toggle-hostile">Activar CSS hostil</button>
-          <button type="button" id="reset-chat">Borrar la conversación guardada</button>
+          <button type="button" id="toggle-hostile">Enable hostile CSS</button>
+          <button type="button" id="reset-chat">Clear saved conversation</button>
         </p>
       </div>
     </main>
@@ -140,15 +140,15 @@
         const chat = document.querySelector("abi-chat");
         chat.setAttribute("api-url", "http://localhost:8000");
         chat.setAttribute("api-type", "adk");
-        document.getElementById("api-status").textContent = "los agentes de kiara (localhost:8000)";
+        document.getElementById("api-status").textContent = "the kiara agents (localhost:8000)";
         const link = document.getElementById("toggle-api");
         link.href = location.pathname;
-        link.textContent = "Volver al backend simulado";
+        link.textContent = "Back to the simulated backend";
       }
 
       document.getElementById("toggle-hostile").addEventListener("click", (event) => {
         const on = document.documentElement.classList.toggle("hostil");
-        event.currentTarget.textContent = on ? "Desactivar CSS hostil" : "Activar CSS hostil";
+        event.currentTarget.textContent = on ? "Disable hostile CSS" : "Enable hostile CSS";
       });
       document.getElementById("reset-chat").addEventListener("click", () => {
         Object.keys(sessionStorage)

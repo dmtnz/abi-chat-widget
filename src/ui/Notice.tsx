@@ -12,10 +12,9 @@ export function HandoffNotice({ text }: { text: string }) {
 }
 
 const ERROR_TEXT: Record<ChatErrorCode, string> = {
-  quota:
-    "Kiara está recibiendo muchas consultas en este momento y no puede responderte. Inténtalo de nuevo en unos minutos.",
-  network: "No se ha podido conectar con Kiara. Revisa tu conexión e inténtalo de nuevo.",
-  server: "Algo ha fallado al preparar la respuesta. Inténtalo de nuevo.",
+  quota: "Kiara is getting a lot of requests right now and can't reply. Please try again in a few minutes.",
+  network: "Couldn't connect to Kiara. Check your connection and try again.",
+  server: "Something went wrong while preparing the reply. Please try again.",
 };
 
 /** Error de la última respuesta (RNF-01). El campo de texto sigue disponible. */
@@ -26,7 +25,7 @@ export function ErrorNotice({ code, onRetry }: { code: ChatErrorCode; onRetry: (
       <div>
         <p>{ERROR_TEXT[code]}</p>
         <button type="button" class="retry-button" onClick={onRetry}>
-          Reintentar
+          Try again
         </button>
       </div>
     </div>

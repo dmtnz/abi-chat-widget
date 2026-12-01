@@ -17,7 +17,7 @@ export function Message({ message }: { message: ChatMessage }) {
       {isAgent && <Avatar />}
       <div class={`bubble ${message.role}`}>
         {waiting ? (
-          <span class="typing" role="status" aria-label="Kiara está escribiendo">
+          <span class="typing" role="status" aria-label="Kiara is typing">
             <span />
             <span />
             <span />
@@ -38,7 +38,7 @@ export function Message({ message }: { message: ChatMessage }) {
         {message.incidents.map((id) => (
           <IncidentCard key={id} id={id} />
         ))}
-        {message.status === "interrupted" && <span class="interrupted-note">Respuesta interrumpida</span>}
+        {message.status === "interrupted" && <span class="interrupted-note">Reply interrupted</span>}
         {!waiting && <time dateTime={new Date(message.createdAt).toISOString()}>{formatTime(message.createdAt)}</time>}
       </div>
     </div>
