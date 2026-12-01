@@ -7,7 +7,7 @@ Contexto del proyecto para Claude Code. Este repositorio contiene **solo el fron
 - **Asignatura:** Sistemas Inteligentes (ULL), curso 2026-2027. Grupo 3.
 - **Qué es ABI:** un agente de texto que automatiza la atención al cliente de un banco **ficticio**. Responde preguntas frecuentes, registra incidencias y deriva al usuario a un operador humano cuando no puede resolver la consulta.
 - **Arquitectura:** sistema multiagente con Google ADK. Un agente orquestador clasifica la intención y delega en tres subagentes: FAQ, incidencias y derivación. Todos usan Gemini (Flash-Lite, plan gratuito).
-- **Entrega final:** 13/01/2027 (confirmada).
+- **Presentación en clase:** 15/12/2026 (adelantada el 01/12/2026; antes, entrega final el 13/01/2027).
 
 ## Equipo y reparto
 
@@ -53,7 +53,7 @@ Extraídos del acta de constitución:
 - **RF-04:** la conversación puede derivarse a un operador humano. La interfaz debería indicar ese estado.
 - **RNF-01:** el plan gratuito de Gemini tiene límites. La interfaz debe mostrar un mensaje claro si la API devuelve un error de cuota y no quedarse bloqueada.
 - **RNF-07:** solo datos ficticios.
-- **RNF-08:** interfaz en español.
+- **RNF-08:** interfaz en español. **Cambio de decisión (01/12/2026):** la interfaz y los agentes pasan a inglés.
 - El contexto de la conversación (RF-05) lo gestiona el backend; el widget solo envía el identificador de sesión.
 
 ## Cronograma de lo que me toca (Daniel)
@@ -78,7 +78,8 @@ Hito H2 (FAQ funcionando desde la interfaz): 27/11/2026.
 ## Decisiones ya tomadas en el proyecto
 
 - Solo Google ADK; se descartó LiveKit (está orientado a voz y vídeo).
-- Sin RAG en el prototipo: la FAQ cabe en las instrucciones del agente.
+- Sin RAG: la FAQ cabe en las instrucciones del agente. Se reafirmó el 01/12/2026 (con 11 preguntas no compensa) y se justificará en la presentación final.
+- Teléfono de contacto ficticio de BABI: +34 600 000 000 (01/12/2026).
 - Gemini Flash-Lite, porque los modelos más nuevos están muy demandados en el plan gratuito.
 
 ## Forma de trabajo
